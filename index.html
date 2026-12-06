@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace for Mac: one AI across the whole deal</title>
+<meta name="description" content="Workspace puts mail, WhatsApp, texts, calls, notes and calendar in one Mac app, with one AI that reads across all of them. Nothing sends without you.">
+<meta property="og:title" content="Workspace for Mac">
+<meta property="og:description" content="One AI across mail, WhatsApp, texts, calls, notes and calendar. You approve.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://workspacemac.com/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f5f7fa;--line:#e1e6ee;--ink:#0b1f3a;--muted:#5a6779;--soft:#8a95a5;--blue:#1d4ed8;--blue-bg:#eef3ff;--amber:#d98a1c;--teal:#0f766e;--teal-bg:#ecf8f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:10px;height:60px}
+nav img{width:28px;height:28px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.brand span{color:var(--amber)}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:9px}
+.btn:hover{background:#1a43bd}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--panel)}
+/* hero */
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+h1{margin:14px 0 0;font-size:52px;line-height:1.06;letter-spacing:-.025em;font-weight:700}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+.lead{margin:18px 0 0;font-size:19px;color:var(--muted);max-width:30em}
+.cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{margin-top:14px;font-size:13px;color:var(--soft)}
+.shot{border-radius:12px;overflow:hidden;border:1px solid #1c2330;box-shadow:0 18px 50px rgba(11,31,58,.22);background:#151617}
+.shot .barx{height:26px;background:#1b1d1f;display:flex;align-items:center;gap:6px;padding:0 10px}
+.shot .barx i{width:9px;height:9px;border-radius:50%;background:#3a3f46}
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
+.sub{margin:10px 0 0;font-size:17px;color:var(--muted);max-width:40em}
+.stats{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border-top:3px solid var(--blue);background:var(--panel);border-radius:0 0 10px 10px;padding:18px}
+.stat b{display:block;font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat p{margin:9px 0 0;font-size:14.5px;color:var(--muted);line-height:1.35}
+.stat small{display:block;margin-top:8px;font-size:11px;color:var(--soft)}
+.flow{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.step .n{font-size:11.5px;letter-spacing:.1em;color:var(--blue)}
+.step h3{margin:4px 0 12px;font-size:21px;letter-spacing:-.01em}
+.step p{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+.step .shot{aspect-ratio:16/10}
+.step .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cmd{margin-top:34px;background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.cmd .n{font-size:11.5px;letter-spacing:.1em;color:#f3b75a}
+.cmd h3{margin:6px 0 0;font-size:20px;line-height:1.25}
+.cmd .rows{display:grid;gap:9px}
+.cmd .rows div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;font-size:14px;color:#b9c4d6}
+.cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#16294a;border:1px solid #2a3f66;border-radius:7px;padding:8px 11px;color:#e7edf7;font-size:13.5px;overflow-wrap:anywhere}
+.cmd code em{font-style:normal;color:#f3b75a}
+.cmd .ok{color:#7fd6c2;font-weight:600}
+.grid3{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.chips .lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-right:6px}
+.chip{font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip.ok{border-color:#bfe3dd;background:var(--teal-bg);color:var(--teal)}
+.chip.nx{border-style:dashed;color:var(--muted)}
+.guards{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.guard{border-left:3px solid var(--teal);background:var(--teal-bg);border-radius:0 10px 10px 0;padding:16px}
+.guard b{display:block;font-size:16px}
+.guard span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.end{text-align:center;background:var(--panel)}
+.end .sub{margin-left:auto;margin-right:auto}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:12.5px;color:var(--soft)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
+footer span:last-child{margin-left:auto}
+@media (max-width:900px){
+ .hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:32px}
+ h1{font-size:38px}h2{font-size:27px}
+ .stats,.guards{grid-template-columns:repeat(2,1fr)}
+ .flow,.grid3{grid-template-columns:1fr}
+ .cmd{grid-template-columns:1fr}.cmd .rows div{grid-template-columns:1fr;gap:5px}
+ nav .links a:not(.btn){display:none}
+ section{padding:46px 0}
+ footer span:last-child{margin-left:0}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <img src="img/icon.png" alt="">
+ <a class="brand" href="#top">work<span>space</span></a>
+ <div class="links">
+  <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a>
+  <a class="btn sm" href="#access">Request access</a>
+ </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="kicker mono">Workspace for Mac · for business developers and analysts</div>
+  <h1>One AI across <em>the whole deal.</em></h1>
+  <p class="lead">Mail, WhatsApp, texts, calls, notes and calendar in one app. The AI reads across all of them and drafts the next step. You approve.</p>
+  <div class="cta"><a class="btn" href="#access">Request pilot access</a><a class="btn ghost" href="#how">See how it works</a></div>
+  <p class="note">Mac app, in private pilot. Not on the App Store yet.</p>
+ </div>
+ <div class="shot"><div class="barx"><i></i><i></i><i></i></div><img src="img/ui-ai-read.jpg" alt="Mail analysis in Workspace: summary, next steps and a suggested calendar reminder" width="1180" height="1006"></div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+ <div class="kicker mono">The problem</div>
+ <h2>AI is everywhere. <em>None of it sees the whole deal.</em></h2>
+ <p class="sub">So you still carry each deal from app to app by copy-paste.</p>
+ <div class="stats">
+  <div class="stat"><b>75%</b><p>of knowledge workers already use AI at work</p><small class="mono">Microsoft &amp; LinkedIn, 2024</small></div>
+  <div class="stat"><b>78%</b><p>of them bring their own AI tools</p><small class="mono">Microsoft &amp; LinkedIn, 2024</small></div>
+  <div class="stat"><b>1,200</b><p>app switches per worker, per day</p><small class="mono">Harvard Business Review, 2022</small></div>
+  <div class="stat"><b>270</b><p>emails and chats per worker, per day</p><small class="mono">Microsoft WorkLab, 2025</small></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="kicker mono">How it works</div>
+ <h2>One AI does the deal work. <em>You approve.</em></h2>
+ <div class="flow">
+  <div class="step"><div class="n mono">01 · SORT</div><h3>Triages the inbox</h3>
+   <div class="shot"><img src="img/ui-ai-sort.jpg" alt="Inbox with an AI summary on every row" loading="lazy" width="1151" height="980"></div>
+   <p>A summary on every row. Flags what needs a reply.</p></div>
+  <div class="step"><div class="n mono">02 · READ</div><h3>Reads the thread</h3>
+   <div class="shot"><img src="img/ui-ai-read.jpg" alt="Mail analysis with next steps and dates" loading="lazy" width="1180" height="1006"></div>
+   <p>Next steps, dates and follow-ups in one click.</p></div>
+  <div class="step"><div class="n mono">03 · PLAN</div><h3>Plans the day</h3>
+   <div class="shot"><img src="img/ui-ai-plan.jpg" alt="AI review of open tasks" loading="lazy" width="684" height="583"></div>
+   <p>Mail, notes and chats feed one list. AI picks what comes first.</p></div>
+  <div class="step"><div class="n mono">04 · BOOK</div><h3>Books the follow-up</h3>
+   <div class="shot"><img src="img/ui-ai-book.jpg" alt="Ask AI about your calendar" loading="lazy" width="1040" height="886"></div>
+   <p>Ask your calendar. Approve what it adds.</p></div>
+ </div>
+ <div class="cmd">
+  <div><div class="n mono">05 · ACT</div><h3>One line acts on the whole inbox</h3></div>
+  <div class="rows">
+   <div><code><em>?</em> what needs a reply this week</code><span>Answers from the mail it read</span></div>
+   <div><code>invoice AND <em>ai:</em> asking for payment</code><span>Search, then an AI filter</span></div>
+   <div><code>is:unread AND <em>draft:</em> propose two call times</code><span class="ok">Saved 7 drafts. Nothing was sent.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+ <div class="kicker mono">What's inside</div>
+ <h2>Six tools. <em>One window.</em></h2>
+ <div class="grid3">
+  <div class="card"><h3>Mail</h3><p>Gmail with AI summaries, thread analysis and drafts.</p></div>
+  <div class="card"><h3>Chats</h3><p>WhatsApp, texts, calls and voicemail next to AI chats.</p></div>
+  <div class="card"><h3>Notes</h3><p>Deal notes with AI. Share a note with up to two people.</p></div>
+  <div class="card"><h3>ToDo</h3><p>Tasks pulled from mail, notes, chats and calendar.</p></div>
+  <div class="card"><h3>Calendar</h3><p>Events, reminders and to-dos. Ask it what to prepare.</p></div>
+  <div class="card"><h3>Files</h3><p>Attachments and documents, previewed in place.</p></div>
+ </div>
+ <div class="chips"><span class="lbl mono">Works with</span>
+  <span class="chip">Gmail</span><span class="chip">WhatsApp</span><span class="chip">Twilio · texts, calls, voicemail</span><span class="chip">OpenAI</span>
+  <span class="lbl mono" style="margin-left:14px">Next</span>
+  <span class="chip nx">Outlook</span><span class="chip nx">Claude</span></div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+ <div class="kicker mono">Guardrails</div>
+ <h2>The AI proposes. <em>You decide.</em></h2>
+ <div class="guards">
+  <div class="guard"><b>Nothing sends without you</b><span>Replies are saved as drafts.</span></div>
+  <div class="guard"><b>Shows what it read</b><span>Every answer points to its source.</span></div>
+  <div class="guard"><b>Cost on every AI call</b><span>Usage is tracked and visible.</span></div>
+  <div class="guard"><b>Jobs don't get lost</b><span>AI work queues, retries and resumes.</span></div>
+ </div>
+</div></section>
+
+<section class="end" id="access"><div class="wrap">
+ <h2>Join the pilot</h2>
+ <p class="sub">We are onboarding a small group of business developers and analysts on Mac.</p>
+ <div class="cta"><a class="btn" href="mailto:altareyllc@gmail.com?subject=Workspace%20pilot">Request pilot access</a></div>
+ <p class="note">Or write to altareyllc@gmail.com</p>
+</div></section>
+
+<footer><div class="wrap">
+ <span>© 2026 Workspace</span>
+ <span>Screenshots are from the app with sample data.</span>
+ <span>Sources: Microsoft &amp; LinkedIn Work Trend Index (May 2024) · HBR app-toggling study (Aug 2022) · Microsoft WorkLab (Jun 2025)</span>
+</div></footer>
+</body>
+</html>
