@@ -124,6 +124,7 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .aigrid b{display:block;font-size:16px}
 .aigrid span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .plans{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:720px}
 .plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 .plan.hot{background:#fff;border:2px solid var(--blue)}
 .plan .tag{position:absolute;top:-11px;left:18px;background:var(--blue);color:#fff;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
@@ -139,6 +140,7 @@ footer span:last-child{margin-left:auto}
  .hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:32px}
  h1{font-size:38px}h2{font-size:27px}
  .stats,.guards,.plans{grid-template-columns:repeat(2,1fr)}
+ .plans.two{grid-template-columns:1fr}
  .ai,.aigrid{grid-template-columns:1fr}
  .cards,.cards.two{grid-template-columns:1fr}
  .flow,.grid3{grid-template-columns:1fr}
@@ -197,12 +199,12 @@ footer span:last-child{margin-left:auto}
   </div>
   <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg><span>Secure connection, sign in with Google</span></div>
   <div class="band cloud">
-   <div class="bh mono">Workspace cloud <span class="badge mono">Coming soon</span><small>Today the Workspace server and vault run inside the Mac app.</small></div>
+   <div class="bh mono">Workspace cloud <span class="badge mono">Coming soon</span><small>Today the Workspace server and encrypted storage run inside the Mac app.</small></div>
    <div class="cards">
     <div class="box"><h3>Workspace server</h3>
      <ul><li>Keeps mail, chats and calendar in sync</li><li>Runs deal follow-ups on schedule</li><li>Works while your apps are closed</li><li>Backup connection for WhatsApp</li></ul>
      <div class="tags"><span class="mini">Always on</span><span class="mini">Scales with you</span></div></div>
-    <div class="box"><h3>Private vault</h3><p>Your data and sign-ins, encrypted with your own key.</p>
+    <div class="box"><h3>Encrypted storage</h3><p>Your data and sign-ins, encrypted with your own key.</p>
      <div class="tags"><span class="mini">AES-256 encrypted</span></div></div>
     <div class="box"><h3>Workspace AI</h3><p>Our hosted AI models, with guaranteed data governance.</p><div class="tags"><span class="mini">No setup or API key</span></div></div>
    </div>
@@ -284,13 +286,11 @@ footer span:last-child{margin-left:auto}
 
 <section id="plans"><div class="wrap">
  <div class="kicker mono">Plans</div>
- <h2>Start free. <em>Pick a plan later.</em></h2>
- <p class="sub">30-day free trial. Billed monthly through the Mac App Store when the app launches there.</p>
- <div class="plans">
-  <div class="plan"><h3>Trial</h3><div class="price">Free<small> · 30 days</small></div><ul><li>The full app for 30 days</li></ul></div>
-  <div class="plan"><h3>Standard</h3><div class="price">$9.99<small> /mo</small></div><ul><li>Mail, Notes, Calendar, ToDo</li><li>Monthly AI budget</li></ul></div>
-  <div class="plan"><h3>Pro</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Standard</li><li>Higher AI limits, best models</li><li>WhatsApp, texts and calls</li><li>Sharing and Files</li></ul></div>
-  <div class="plan hot"><span class="tag mono">Simplest</span><h3>Max</h3><div class="price">$29.99<small> /mo</small></div><ul><li>Everything in Pro</li><li>AI included, no key to set up (coming soon)</li><li>Fair-use limit</li></ul></div>
+ <h2>Start free. <em>Upgrade when you need more.</em></h2>
+ <p class="sub">Try Paid free for 30 days. Billed monthly through the Mac App Store when the app launches there.</p>
+ <div class="plans two">
+  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Mail, Notes, Calendar, ToDo</li><li>Your own AI key or local models</li></ul></div>
+  <div class="plan hot"><span class="tag mono">30-day free trial</span><h3>Paid</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Free</li><li>WhatsApp, texts and calls</li><li>Sharing and Files</li><li>Workspace AI, our hosted models (coming soon)</li></ul></div>
  </div>
  <p class="note">Plans and prices may change before launch.</p>
 </div></section>
