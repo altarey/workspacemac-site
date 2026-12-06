@@ -85,6 +85,35 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .guard{border-left:3px solid var(--teal);background:var(--teal-bg);border-radius:0 10px 10px 0;padding:16px}
 .guard b{display:block;font-size:16px}
 .guard span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.sol{margin-top:32px;display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
+.sol .col{display:flex;flex-direction:column;gap:10px}
+.sol .arr{display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.sol .arr svg{width:28px;height:28px}
+.sol .arr.dn{height:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.box.grow{flex:1}
+.box .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.box h3{margin:6px 0 0;font-size:19px;letter-spacing:-.01em}
+.box p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+.box ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.box li{padding:6px 0;border-top:1px solid var(--line)}
+.box li b{color:var(--ink);font-weight:600}
+.box .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.box .tags span{font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.box.app{border-top:3px solid var(--blue)}
+.box.eng{background:var(--ink);border-color:var(--ink);color:#fff}
+.box.eng .t{color:#f3b75a}.box.eng ul{color:#b9c4d6}.box.eng li{border-color:#2a3f66}
+.box.vault{background:var(--teal-bg);border-color:#bfe3dd}.box.vault .t{color:var(--teal)}
+.box.soon{background:#fff;border:1.5px dashed #b9c2d0;position:relative}
+.box.soon .t{color:var(--soft)}
+.box.soon h3{font-size:16.5px;padding-right:96px}
+.box .tags span.nx{border-style:dashed;color:var(--muted)}
+.badge{position:absolute;top:16px;right:16px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid #edd3a6;background:#fdf6ea;border-radius:999px;padding:2px 9px}
+.legend{margin-top:22px;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:26px;height:14px;border-radius:4px;border:1.5px solid var(--ink);background:var(--panel)}
+.legend i.nx{border:1.5px dashed #b9c2d0;background:#fff}
+.sublbl{margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .end{text-align:center;background:var(--panel)}
 .end .sub{margin-left:auto;margin-right:auto}
 .end .cta{justify-content:center}
@@ -112,6 +141,7 @@ footer span:last-child{margin-left:auto}
  h1{font-size:38px}h2{font-size:27px}
  .stats,.guards,.plans{grid-template-columns:repeat(2,1fr)}
  .ai,.aigrid{grid-template-columns:1fr}
+ .sol{grid-template-columns:1fr}.sol .arr{height:34px}.sol .arr svg{transform:rotate(90deg)}.sol .arr.dn svg{transform:none}
  .flow,.grid3{grid-template-columns:1fr}
  .cmd{grid-template-columns:1fr}.cmd .rows div{grid-template-columns:1fr;gap:5px}
  nav .links a:not(.btn){display:none}
@@ -125,7 +155,7 @@ footer span:last-child{margin-left:auto}
  <img src="img/icon.png" alt="">
  <a class="brand" href="#top">work<span>space</span></a>
  <div class="links">
-  <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#plans">Plans</a>
+  <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#plans">Plans</a>
   <a class="btn sm" href="#access">Request access</a>
  </div>
 </div></nav>
@@ -151,6 +181,37 @@ footer span:last-child{margin-left:auto}
   <div class="stat"><b>1,200</b><p>app switches per worker, per day</p><small class="mono">Harvard Business Review, 2022</small></div>
   <div class="stat"><b>270</b><p>emails and chats per worker, per day</p><small class="mono">Microsoft WorkLab, 2025</small></div>
  </div>
+</div></section>
+
+<section id="solution"><div class="wrap">
+ <div class="kicker mono">The solution</div>
+ <h2>One app. One engine. <em>One private vault.</em></h2>
+ <p class="sub">Your tools connect once. The engine keeps them in sync, and one AI works across all of it.</p>
+ <div class="sol">
+  <div class="col">
+   <div class="box app grow"><div class="t mono">You work here</div><h3>Workspace app</h3>
+    <div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span><span>Alarms</span></div>
+    <p>One AI assistant across all of them.</p></div>
+   <div class="box soon"><span class="badge mono">Coming soon</span><h3>iPhone app</h3><p>The same workspace on your phone.</p></div>
+  </div>
+  <div class="arr"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h22M8 9l-5 5 5 5M20 9l5 5-5 5"/></svg></div>
+  <div class="col" style="gap:0">
+   <div class="box eng grow"><div class="t mono">Works in the background</div><h3>Workspace engine</h3>
+    <ul><li>Syncs mail every minute</li><li>Runs deal email sequences</li><li>Carries WhatsApp and phone chats</li><li>Syncs your calendar</li><li>Shares notes and chats</li><li>Writes AI summaries</li></ul></div>
+   <div class="arr dn"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg></div>
+   <div class="box vault"><div class="t mono">Stored safely</div><h3>Private encrypted vault</h3><p>All your data and sign-ins, encrypted.</p></div>
+   <div class="box soon" style="margin-top:10px"><span class="badge mono">Coming soon</span><h3>Cloud engine</h3><p>Keeps working while your Mac is off.</p></div>
+  </div>
+  <div class="arr"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h22M8 9l-5 5 5 5M20 9l5 5-5 5"/></svg></div>
+  <div class="col">
+   <div class="box grow"><div class="t mono">Connected services</div>
+    <ul style="margin-top:8px"><li style="border-top:0"><b>Google</b> · Gmail, Calendar</li><li><b>AI of your choice</b> · OpenAI or local models</li><li><b>WhatsApp and Twilio</b> · chats, texts, calls</li><li><b>Apple Reminders</b> · to your iPhone</li></ul>
+    <div class="sublbl mono">Coming soon</div>
+    <div class="tags"><span class="nx">Claude</span><span class="nx">Outlook</span></div></div>
+   <div class="box soon"><span class="badge mono">Coming soon</span><h3>Workspace AI</h3><p>Max plan. Our hosted models, sign in with Google, no key to set up.</p></div>
+  </div>
+ </div>
+ <div class="legend"><span><i></i>Live today</span><span><i class="nx"></i>Coming soon</span></div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -224,7 +285,7 @@ footer span:last-child{margin-left:auto}
   <div class="plan"><h3>Trial</h3><div class="price">Free<small> · 30 days</small></div><ul><li>The full app for 30 days</li></ul></div>
   <div class="plan"><h3>Standard</h3><div class="price">$9.99<small> /mo</small></div><ul><li>Mail, Notes, Calendar, ToDo</li><li>Monthly AI budget</li></ul></div>
   <div class="plan"><h3>Pro</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Standard</li><li>Higher AI limits, best models</li><li>WhatsApp, texts and calls</li><li>Sharing and Files</li></ul></div>
-  <div class="plan hot"><span class="tag mono">Simplest</span><h3>Max</h3><div class="price">$29.99<small> /mo</small></div><ul><li>Everything in Pro</li><li>AI included, no key to set up</li><li>Fair-use limit</li></ul></div>
+  <div class="plan hot"><span class="tag mono">Simplest</span><h3>Max</h3><div class="price">$29.99<small> /mo</small></div><ul><li>Everything in Pro</li><li>AI included, no key to set up (coming soon)</li><li>Fair-use limit</li></ul></div>
  </div>
  <p class="note">Plans and prices may change before launch.</p>
 </div></section>
