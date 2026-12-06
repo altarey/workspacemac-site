@@ -85,35 +85,34 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .guard{border-left:3px solid var(--teal);background:var(--teal-bg);border-radius:0 10px 10px 0;padding:16px}
 .guard b{display:block;font-size:16px}
 .guard span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
-.sol{margin-top:32px;display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
-.sol .col{display:flex;flex-direction:column;gap:10px}
-.sol .arr{display:flex;align-items:center;justify-content:center;color:var(--soft)}
-.sol .arr svg{width:28px;height:28px}
-.sol .arr.dn{height:18px}
-.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
-.box.grow{flex:1}
-.box .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.box h3{margin:6px 0 0;font-size:19px;letter-spacing:-.01em}
-.box p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
-.box ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
-.box li{padding:6px 0;border-top:1px solid var(--line)}
-.box li b{color:var(--ink);font-weight:600}
-.box .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
-.box .tags span{font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
-.box.app{border-top:3px solid var(--blue)}
-.box.eng{background:var(--ink);border-color:var(--ink);color:#fff}
-.box.eng .t{color:#f3b75a}.box.eng ul{color:#b9c4d6}.box.eng li{border-color:#2a3f66}
-.box.vault{background:var(--teal-bg);border-color:#bfe3dd}.box.vault .t{color:var(--teal)}
-.box.soon{background:#fff;border:1.5px dashed #b9c2d0;position:relative}
-.box.soon .t{color:var(--soft)}
-.box.soon h3{font-size:16.5px;padding-right:96px}
-.box .tags span.nx{border-style:dashed;color:var(--muted)}
-.badge{position:absolute;top:16px;right:16px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid #edd3a6;background:#fdf6ea;border-radius:999px;padding:2px 9px}
-.legend{margin-top:22px;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.sol{margin-top:30px}
+.band{padding:22px 0;border-top:1px solid var(--line)}
+.band:last-of-type{border-bottom:1px solid var(--line)}
+.band.cloud{border:1.5px dashed #c9b48a;border-radius:14px;padding:20px;background:#fffdf9}
+.bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.bh small{font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);font-family:Inter,system-ui,sans-serif}
+.cards{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.box.on{border-left:3px solid var(--teal);background:var(--panel)}
+.box.nx{border:1.5px dashed #b9c2d0}
+.box h3{margin:0;font-size:17.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.box p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.box ul{margin:10px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.box li{padding:5px 0;border-top:1px solid var(--line)}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.tags span.on{border-color:#bfe3dd;background:var(--teal-bg);color:var(--teal)}
+.tags span.nx{border-style:dashed;color:var(--muted)}
+.tags span.nx em{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-left:6px}
+.tags span.mini{font-size:12px;padding:3px 9px;color:var(--muted);background:var(--panel)}
+.badge{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid #edd3a6;background:#fdf6ea;border-radius:999px;padding:2px 9px;font-weight:500}
+.link{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;font-size:13.5px;color:var(--muted)}
+.link svg{width:22px;height:22px;color:var(--soft);flex:none}
+.legend{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:26px;height:14px;border-radius:4px;border:1.5px solid var(--ink);background:var(--panel)}
-.legend i.nx{border:1.5px dashed #b9c2d0;background:#fff}
-.sublbl{margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.legend i{width:26px;height:14px;border-radius:4px;border:1px solid #bfe3dd;border-left:3px solid var(--teal);background:var(--teal-bg)}
+.legend i.nx{border:1.5px dashed #c9b48a;background:#fdf6ea}
 .end{text-align:center;background:var(--panel)}
 .end .sub{margin-left:auto;margin-right:auto}
 .end .cta{justify-content:center}
@@ -141,7 +140,7 @@ footer span:last-child{margin-left:auto}
  h1{font-size:38px}h2{font-size:27px}
  .stats,.guards,.plans{grid-template-columns:repeat(2,1fr)}
  .ai,.aigrid{grid-template-columns:1fr}
- .sol{grid-template-columns:1fr}.sol .arr{height:34px}.sol .arr svg{transform:rotate(90deg)}.sol .arr.dn svg{transform:none}
+ .cards,.cards.two{grid-template-columns:1fr}
  .flow,.grid3{grid-template-columns:1fr}
  .cmd{grid-template-columns:1fr}.cmd .rows div{grid-template-columns:1fr;gap:5px}
  nav .links a:not(.btn){display:none}
@@ -185,33 +184,39 @@ footer span:last-child{margin-left:auto}
 
 <section id="solution"><div class="wrap">
  <div class="kicker mono">The solution</div>
- <h2>One app. One engine. <em>One private vault.</em></h2>
- <p class="sub">Your tools connect once. The engine keeps them in sync, and one AI works across all of it.</p>
+ <h2>Your apps. One cloud. <em>Every service connected.</em></h2>
+ <p class="sub">Connect your tools once. Workspace keeps them in sync, and one AI works across all of it.</p>
  <div class="sol">
-  <div class="col">
-   <div class="box app grow"><div class="t mono">You work here</div><h3>Workspace app</h3>
-    <div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span><span>Alarms</span></div>
-    <p>One AI assistant across all of them.</p></div>
-   <div class="box soon"><span class="badge mono">Coming soon</span><h3>iPhone app</h3><p>The same workspace on your phone.</p></div>
+  <div class="band">
+   <div class="bh mono">Your apps</div>
+   <div class="cards">
+    <div class="box on"><h3>Mac app</h3><div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span></div></div>
+    <div class="box nx"><h3>iPhone app <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
+    <div class="box nx"><h3>Web <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
+   </div>
   </div>
-  <div class="arr"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h22M8 9l-5 5 5 5M20 9l5 5-5 5"/></svg></div>
-  <div class="col" style="gap:0">
-   <div class="box eng grow"><div class="t mono">Works in the background</div><h3>Workspace engine</h3>
-    <ul><li>Syncs mail every minute</li><li>Runs deal email sequences</li><li>Carries WhatsApp and phone chats</li><li>Syncs your calendar</li><li>Shares notes and chats</li><li>Writes AI summaries</li></ul></div>
-   <div class="arr dn"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg></div>
-   <div class="box vault"><div class="t mono">Stored safely</div><h3>Private encrypted vault</h3><p>All your data and sign-ins, encrypted.</p></div>
-   <div class="box soon" style="margin-top:10px"><span class="badge mono">Coming soon</span><h3>Cloud engine</h3><p>Keeps working while your Mac is off.</p></div>
+  <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg><span>Secure connection, sign in with Google</span></div>
+  <div class="band cloud">
+   <div class="bh mono">Workspace cloud <span class="badge mono">Coming soon</span><small>Today the engine and vault run inside the Mac app.</small></div>
+   <div class="cards">
+    <div class="box"><h3>Workspace engine</h3>
+     <ul><li>Keeps mail, chats and calendar in sync</li><li>Runs deal follow-ups on schedule</li><li>Works while your apps are closed</li><li>Backup connection for WhatsApp</li></ul>
+     <div class="tags"><span class="mini">Always on</span><span class="mini">Scales with you</span></div></div>
+    <div class="box"><h3>Private vault</h3><p>Your data and sign-ins, encrypted with your own key.</p>
+     <div class="tags"><span class="mini">AES-256 encrypted</span></div></div>
+    <div class="box"><h3>Workspace AI</h3><p>Our hosted AI models, with guaranteed data governance.</p><div class="tags"><span class="mini">No setup or API key</span></div></div>
+   </div>
   </div>
-  <div class="arr"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h22M8 9l-5 5 5 5M20 9l5 5-5 5"/></svg></div>
-  <div class="col">
-   <div class="box grow"><div class="t mono">Connected services</div>
-    <ul style="margin-top:8px"><li style="border-top:0"><b>Google</b> · Gmail, Calendar</li><li><b>AI of your choice</b> · OpenAI or local models</li><li><b>WhatsApp and Twilio</b> · chats, texts, calls</li><li><b>Apple Reminders</b> · to your iPhone</li></ul>
-    <div class="sublbl mono">Coming soon</div>
-    <div class="tags"><span class="nx">Claude</span><span class="nx">Outlook</span></div></div>
-   <div class="box soon"><span class="badge mono">Coming soon</span><h3>Workspace AI</h3><p>Max plan. Our hosted models, sign in with Google, no key to set up.</p></div>
+  <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg></div>
+  <div class="band">
+   <div class="bh mono">Connected services</div>
+   <div class="cards two">
+    <div class="box"><h3>People</h3><div class="tags"><span class="on">Email and Calendar</span><span class="on">WhatsApp</span><span class="on">Phone and SMS</span></div></div>
+    <div class="box"><h3>AI of your choice</h3><div class="tags"><span class="on">OpenAI</span><span class="on">Private AI on your Mac</span><span class="nx">Claude<em>Coming soon</em></span></div></div>
+   </div>
   </div>
  </div>
- <div class="legend"><span><i></i>Live today</span><span><i class="nx"></i>Coming soon</span></div>
+ <div class="legend"><span><i></i>Available</span><span><i class="nx"></i>Coming soon</span></div>
 </div></section>
 
 <section id="how"><div class="wrap">
