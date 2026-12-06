@@ -88,13 +88,30 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .end{text-align:center;background:var(--panel)}
 .end .sub{margin-left:auto;margin-right:auto}
 .end .cta{justify-content:center}
+.ai{margin-top:30px;border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center}
+.ai h3{margin:8px 0 0;font-size:20px;line-height:1.25}
+.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.aigrid div{border-left:3px solid var(--blue);padding-left:14px}
+.aigrid div:first-child{border-color:var(--teal)}
+.aigrid b{display:block;font-size:16px}
+.aigrid span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.plans{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.plan.hot{background:#fff;border:2px solid var(--blue)}
+.plan .tag{position:absolute;top:-11px;left:18px;background:var(--blue);color:#fff;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.plan h3{margin:0;font-size:16px;color:var(--muted);font-weight:600}
+.plan .price{margin-top:8px;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.plan .price small{font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+.plan ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.plan li{padding:5px 0;border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:12.5px;color:var(--soft)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
 footer span:last-child{margin-left:auto}
 @media (max-width:900px){
  .hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:32px}
  h1{font-size:38px}h2{font-size:27px}
- .stats,.guards{grid-template-columns:repeat(2,1fr)}
+ .stats,.guards,.plans{grid-template-columns:repeat(2,1fr)}
+ .ai,.aigrid{grid-template-columns:1fr}
  .flow,.grid3{grid-template-columns:1fr}
  .cmd{grid-template-columns:1fr}.cmd .rows div{grid-template-columns:1fr;gap:5px}
  nav .links a:not(.btn){display:none}
@@ -108,7 +125,7 @@ footer span:last-child{margin-left:auto}
  <img src="img/icon.png" alt="">
  <a class="brand" href="#top">work<span>space</span></a>
  <div class="links">
-  <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a>
+  <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#plans">Plans</a>
   <a class="btn sm" href="#access">Request access</a>
  </div>
 </div></nav>
@@ -175,9 +192,17 @@ footer span:last-child{margin-left:auto}
   <div class="card"><h3>Files</h3><p>Attachments and documents, previewed in place.</p></div>
  </div>
  <div class="chips"><span class="lbl mono">Works with</span>
-  <span class="chip">Gmail</span><span class="chip">WhatsApp</span><span class="chip">Twilio · texts, calls, voicemail</span><span class="chip">OpenAI</span>
+  <span class="chip">Gmail</span><span class="chip">WhatsApp</span><span class="chip">Twilio · texts, calls, voicemail</span>
   <span class="lbl mono" style="margin-left:14px">Next</span>
-  <span class="chip nx">Outlook</span><span class="chip nx">Claude</span></div>
+  <span class="chip nx">Outlook</span></div>
+ <div class="ai">
+  <div><div class="kicker mono">Your choice of AI</div><h3>Cloud models, or models that run on your Mac.</h3></div>
+  <div class="aigrid">
+   <div><b>Local models</b><span>Runs on your Mac through Ollama. Your mail and notes never leave the machine.</span></div>
+   <div><b>OpenAI</b><span>Connect your own key for the strongest cloud models.</span></div>
+   <div><b>Claude</b><span>Coming next.</span></div>
+  </div>
+ </div>
 </div></section>
 
 <section id="trust"><div class="wrap">
@@ -189,6 +214,19 @@ footer span:last-child{margin-left:auto}
   <div class="guard"><b>Cost on every AI call</b><span>Usage is tracked and visible.</span></div>
   <div class="guard"><b>Jobs don't get lost</b><span>AI work queues, retries and resumes.</span></div>
  </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+ <div class="kicker mono">Plans</div>
+ <h2>Start free. <em>Pick a plan later.</em></h2>
+ <p class="sub">30-day free trial. Billed monthly through the Mac App Store when the app launches there.</p>
+ <div class="plans">
+  <div class="plan"><h3>Trial</h3><div class="price">Free<small> · 30 days</small></div><ul><li>The full app for 30 days</li></ul></div>
+  <div class="plan"><h3>Standard</h3><div class="price">$9.99<small> /mo</small></div><ul><li>Mail, Notes, Calendar, ToDo</li><li>Monthly AI budget</li></ul></div>
+  <div class="plan"><h3>Pro</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Standard</li><li>Higher AI limits, best models</li><li>WhatsApp, texts and calls</li><li>Sharing and Files</li></ul></div>
+  <div class="plan hot"><span class="tag mono">Simplest</span><h3>Max</h3><div class="price">Coming soon</div><ul><li>Everything in Pro</li><li>AI included, no key to set up</li><li>Fair-use limit</li></ul></div>
+ </div>
+ <p class="note">Plans and prices may change before launch.</p>
 </div></section>
 
 <section class="end" id="access"><div class="wrap">
