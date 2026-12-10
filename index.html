@@ -49,6 +49,10 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .shot{border-radius:12px;overflow:hidden;border:1px solid #1c2330;box-shadow:0 18px 50px rgba(11,31,58,.22);background:#151617}
 .shot .barx{height:26px;background:#1b1d1f;display:flex;align-items:center;gap:6px;padding:0 10px}
 .shot .barx i{width:9px;height:9px;border-radius:50%;background:#3a3f46}
+.steps{margin:28px 0 0;padding:0;list-style:none;counter-reset:s;max-width:44em;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;background:var(--panel);border-radius:10px;padding:14px 16px 14px 52px;font-size:15.5px;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.steps b{color:var(--ink)}
 /* sections */
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
@@ -157,7 +161,7 @@ footer span:last-child{margin-left:auto}
  <a class="brand" href="#top">work<span>space</span></a>
  <div class="links">
   <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#plans">Plans</a>
-  <a class="btn sm" href="#access">Request access</a>
+  <a class="btn sm" href="#download">Download</a>
  </div>
 </div></nav>
 
@@ -166,8 +170,8 @@ footer span:last-child{margin-left:auto}
   <div class="kicker mono">Workspace for Mac · for business developers and analysts</div>
   <h1>One AI across <em>the whole deal.</em></h1>
   <p class="lead">Mail, WhatsApp, texts, calls, notes and calendar in one app. The AI reads across all of them and drafts the next step. You approve.</p>
-  <div class="cta"><a class="btn" href="#access">Request pilot access</a><a class="btn ghost" href="#how">See how it works</a></div>
-  <p class="note">Mac app, in private pilot. Not on the App Store yet.</p>
+  <div class="cta"><a class="btn" href="#download">Download for Mac</a><a class="btn ghost" href="#how">See how it works</a></div>
+  <p class="note">Mac app, in private pilot. Apple silicon Macs. Not on the App Store yet.</p>
  </div>
  <div class="shot"><div class="barx"><i></i><i></i><i></i></div><img src="img/ui-ai-read.jpg" alt="Mail analysis in Workspace: summary, next steps and a suggested calendar reminder" width="1180" height="1006"></div>
 </div></header>
@@ -293,6 +297,21 @@ footer span:last-child{margin-left:auto}
   <div class="plan hot"><span class="tag mono">30-day free trial</span><h3>Paid</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Free</li><li>WhatsApp, texts and calls</li><li>Sharing and Files</li><li>Workspace AI, our hosted models (coming soon)</li></ul></div>
  </div>
  <p class="note">Plans and prices may change before launch.</p>
+</div></section>
+
+<section id="download"><div class="wrap">
+ <div class="kicker mono">Download</div>
+ <h2>Get Workspace <em>for Mac.</em></h2>
+ <p class="sub">For Apple silicon Macs (M1 or newer). The app keeps itself up to date.</p>
+ <div class="cta"><a class="btn" href="https://server.workspacemac.com/updates/Workspace.dmg" download>Download for Mac</a></div>
+ <!-- Steps 2 and 3 are only needed while the app is not notarized by Apple. Remove them once it is. -->
+ <ol class="steps">
+  <li><b>Install.</b> Open Workspace.dmg and drag Workspace into Applications.</li>
+  <li><b>Open it once.</b> macOS says it cannot verify the app, because this pilot build is not yet notarized by Apple. Click Done.</li>
+  <li><b>Allow it.</b> Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway. On macOS 14 or earlier, right-click the app and choose Open instead.</li>
+  <li><b>Sign in.</b> Workspace sets itself up, then asks for your Google account.</li>
+ </ol>
+ <p class="note">You only allow it once. Later updates install from inside the app.</p>
 </div></section>
 
 <section class="end" id="access"><div class="wrap">
