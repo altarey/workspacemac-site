@@ -361,7 +361,27 @@ footer span:last-child{margin-left:auto}
 <section class="end" id="access"><div class="wrap">
  <h2>Join the pilot</h2>
  <p class="sub">We are onboarding a small group of business developers and analysts on Mac.</p>
- <div class="cta"><a class="btn" href="mailto:altareyllc@gmail.com?subject=Workspace%20pilot">Request pilot access</a></div>
+ <form class="cta" id="waitlist" action="https://server.workspacemac.com/api/waitlist" method="post">
+  <input type="email" name="email" required placeholder="Your email" aria-label="Your email" autocomplete="email" style="font:inherit;padding:10px 12px;border:1px solid #cfd6df;border-radius:8px;min-width:0;flex:1">
+  <button class="btn" type="submit">Join the waitlist</button>
+  <p id="waitlist-status" role="status" style="margin:8px 0 0;width:100%;font-size:14px;color:var(--muted)"></p>
+</form>
+<script>
+document.getElementById('waitlist').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  var form = event.currentTarget, status = document.getElementById('waitlist-status');
+  status.textContent = 'Sending…';
+  try {
+    var response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value }) });
+    var body = await response.json().catch(function () { return {}; });
+    if (!response.ok) throw new Error(body.error || 'That did not work. Try again.');
+    form.reset();
+    status.textContent = 'Thanks. We will be in touch.';
+  } catch (error) {
+    status.textContent = error.message === 'Failed to fetch' ? 'Could not reach the server. Try again.' : error.message;
+  }
+});
+</script>
  <p class="note">Or write to altareyllc@gmail.com</p>
 </div></section>
 
