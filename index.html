@@ -137,13 +137,30 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .plan .price small{font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
 .plan ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
 .plan li{padding:5px 0;border-top:1px solid var(--line)}
+.newbar{border-top:1px solid var(--line);background:var(--panel);padding:16px 0}
+.newbar .wrap{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.newbar .lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-right:8px}
+.newbar a{font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;text-decoration:none}
+.newbar a:hover{border-color:var(--blue);color:var(--blue)}
+.grid3.four{grid-template-columns:repeat(4,1fr)}
+.card .new{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid #bfe3dd;background:var(--teal-bg);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;font-weight:500}
+.band.live{border:1.5px solid #bfe3dd;border-radius:14px;padding:20px;background:#fbfefd}
+.badge.live{color:var(--teal);border-color:#bfe3dd;background:var(--teal-bg)}
+.aigrid.four{grid-template-columns:repeat(4,1fr)}
+.priv{margin-top:30px;display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:start}
+.priv .shot img{width:100%}
+.priv figcaption{margin-top:10px;font-size:13px;color:var(--soft)}
+.priv figure{margin:0}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plist .guard{padding:14px 16px}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:12.5px;color:var(--soft)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
 footer span:last-child{margin-left:auto}
 @media (max-width:900px){
  .hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:32px}
  h1{font-size:38px}h2{font-size:27px}
- .stats,.guards,.plans{grid-template-columns:repeat(2,1fr)}
+ .stats,.guards,.plans,.grid3.four{grid-template-columns:repeat(2,1fr)}
+ .priv,.plist,.aigrid.four{grid-template-columns:1fr}
  .plans.two{grid-template-columns:1fr}
  .ai,.aigrid{grid-template-columns:1fr}
  .cards,.cards.two{grid-template-columns:1fr}
@@ -160,7 +177,7 @@ footer span:last-child{margin-left:auto}
  <img src="img/icon.png" alt="">
  <a class="brand" href="#top">work<span>space</span></a>
  <div class="links">
-  <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#plans">Plans</a>
+  <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#privacy">Privacy</a><a href="#plans">Plans</a>
   <a class="btn sm" href="#download">Download</a>
  </div>
 </div></nav>
@@ -175,6 +192,11 @@ footer span:last-child{margin-left:auto}
  </div>
  <div class="shot"><div class="barx"><i></i><i></i><i></i></div><img src="img/ui-ai-read.jpg" alt="Mail analysis in Workspace: summary, next steps and a suggested calendar reminder" width="1180" height="1006"></div>
 </div></header>
+
+<div class="newbar"><div class="wrap">
+ <span class="lbl mono">New this week</span>
+ <a href="#solution">Workspace cloud is live</a><a href="#inside">Browser tab</a><a href="#inside">Workspace AI, no key needed</a><a href="#privacy">Private VPN</a><a href="#privacy">Delete on sign-out</a><a href="#privacy">Sender safety flags</a>
+</div></div>
 
 <section id="problem"><div class="wrap">
  <div class="kicker mono">The problem</div>
@@ -196,21 +218,21 @@ footer span:last-child{margin-left:auto}
   <div class="band">
    <div class="bh mono">Your apps</div>
    <div class="cards">
-    <div class="box on"><h3>Mac app</h3><div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span></div></div>
+    <div class="box on"><h3>Mac app</h3><div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span><span>Browser</span></div></div>
     <div class="box nx"><h3>iPhone app <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
     <div class="box nx"><h3>Web <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
    </div>
   </div>
   <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg><span>Secure connection, sign in with Google</span></div>
-  <div class="band cloud">
-   <div class="bh mono">Workspace cloud <span class="badge mono">Coming soon</span><small>Today the Workspace server and encrypted storage run inside the Mac app.</small></div>
+  <div class="band live">
+   <div class="bh mono">Workspace cloud <span class="badge live mono">Live in pilot</span><small>Pilot accounts run here today.</small></div>
    <div class="cards">
-    <div class="box"><h3>Workspace server</h3>
-     <ul><li>Keeps mail, chats and calendar in sync</li><li>Runs deal follow-ups on schedule</li><li>Works while your apps are closed</li><li>Backup connection for WhatsApp</li></ul>
-     <div class="tags"><span class="mini">Always on</span><span class="mini">Scales with you</span></div></div>
-    <div class="box"><h3>Encrypted storage</h3><p>Your data and sign-ins, encrypted with your own key.</p>
+    <div class="box on"><h3>Workspace server</h3>
+     <ul><li>Talks to Gmail, so the app holds no Google sign-in</li><li>Fetches each mail once, then keeps it encrypted</li><li>Serves signed app updates</li></ul>
+     <div class="tags"><span class="mini">Live since Dec 8</span></div></div>
+    <div class="box on"><h3>Encrypted storage</h3><p>Your mail, notes, chats and sign-ins, stored encrypted.</p>
      <div class="tags"><span class="mini">AES-256 encrypted</span></div></div>
-    <div class="box"><h3>Workspace AI</h3><p>Our hosted AI models, with guaranteed data governance.</p><div class="tags"><span class="mini">No setup or API key</span></div></div>
+    <div class="box on"><h3>Workspace AI</h3><p>Our hosted AI models, with guaranteed data governance.</p><div class="tags"><span class="mini">No setup or API key</span></div></div>
    </div>
   </div>
   <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg></div>
@@ -218,7 +240,7 @@ footer span:last-child{margin-left:auto}
    <div class="bh mono">Connected services</div>
    <div class="cards two">
     <div class="box"><h3>People</h3><div class="tags"><span class="on">Email and Calendar</span><span class="on">WhatsApp</span><span class="on">Phone and SMS</span></div></div>
-    <div class="box"><h3>AI of your choice</h3><div class="tags"><span class="on">OpenAI</span><span class="on">Private AI on your Mac</span><span class="nx">Claude<em>Coming soon</em></span></div></div>
+    <div class="box"><h3>AI of your choice</h3><div class="tags"><span class="on">Workspace AI</span><span class="on">OpenAI</span><span class="on">Private AI on your Mac</span><span class="nx">Claude<em>Coming soon</em></span></div></div>
    </div>
   </div>
  </div>
@@ -230,8 +252,8 @@ footer span:last-child{margin-left:auto}
  <h2>One AI does the deal work. <em>You approve.</em></h2>
  <div class="flow">
   <div class="step"><div class="n mono">01 · SORT</div><h3>Triages the inbox</h3>
-   <div class="shot"><img src="img/ui-ai-sort.jpg" alt="Inbox with an AI summary on every row" loading="lazy" width="1151" height="980"></div>
-   <p>A summary on every row. Flags what needs a reply.</p></div>
+   <div class="shot"><img src="img/ui-mail-now.jpg" alt="Inbox with a one-line AI summary and a safety flag on every row" loading="lazy" width="900" height="767"></div>
+   <p>A one-line summary on every row. Risky senders are flagged.</p></div>
   <div class="step"><div class="n mono">02 · READ</div><h3>Reads the thread</h3>
    <div class="shot"><img src="img/ui-ai-read.jpg" alt="Mail analysis with next steps and dates" loading="lazy" width="1180" height="1006"></div>
    <p>Next steps, dates and follow-ups in one click.</p></div>
@@ -254,24 +276,27 @@ footer span:last-child{margin-left:auto}
 
 <section id="inside"><div class="wrap">
  <div class="kicker mono">What's inside</div>
- <h2>Six tools. <em>One window.</em></h2>
- <div class="grid3">
-  <div class="card"><h3>Mail</h3><p>Gmail with AI summaries, thread analysis and drafts.</p></div>
+ <h2>Eight tools. <em>One window.</em></h2>
+ <div class="grid3 four">
+  <div class="card"><h3>Mail</h3><p>Gmail with one-line AI summaries, thread analysis and drafts.</p></div>
   <div class="card"><h3>Chats</h3><p>WhatsApp, texts, calls and voicemail next to AI chats.</p></div>
   <div class="card"><h3>Notes</h3><p>Deal notes with AI. Share a note with up to two people.</p></div>
   <div class="card"><h3>ToDo</h3><p>Tasks pulled from mail, notes, chats and calendar.</p></div>
   <div class="card"><h3>Calendar</h3><p>Events, reminders and to-dos. Ask it what to prepare.</p></div>
+  <div class="card"><h3>Browser <span class="new mono">New</span></h3><p>Web pages inside the app. Bookmarks and history in your encrypted storage.</p></div>
   <div class="card"><h3>Files</h3><p>Attachments and documents, previewed in place.</p></div>
+  <div class="card"><h3>Search <span class="new mono">New</span></h3><p>One search across everything. Opens at the match, highlighted.</p></div>
  </div>
  <div class="chips"><span class="lbl mono">Works with</span>
   <span class="chip">Gmail</span><span class="chip">WhatsApp</span><span class="chip">Twilio · texts, calls, voicemail</span>
   <span class="lbl mono" style="margin-left:14px">Next</span>
   <span class="chip nx">Outlook</span></div>
  <div class="ai">
-  <div><div class="kicker mono">Your choice of AI</div><h3>Cloud models, or models that run on your Mac.</h3></div>
-  <div class="aigrid">
-   <div><b>Local models</b><span>Runs on your Mac through Ollama. Your mail and notes never leave the machine.</span></div>
+  <div><div class="kicker mono">Your choice of AI</div><h3>Our models, your key, or models that run on your Mac.</h3></div>
+  <div class="aigrid four">
+   <div><b>Workspace AI</b><span>Our hosted models. No key, no setup. In pilot.</span></div>
    <div><b>OpenAI</b><span>Connect your own key for the strongest cloud models.</span></div>
+   <div><b>Local models</b><span>Run on your Mac through Ollama. Your mail and notes stay on the machine.</span></div>
    <div><b>Claude</b><span>Coming next.</span></div>
   </div>
  </div>
@@ -288,13 +313,32 @@ footer span:last-child{margin-left:auto}
  </div>
 </div></section>
 
+<section id="privacy"><div class="wrap">
+ <div class="kicker mono">Privacy</div>
+ <h2>Every connection <em>shows its encryption.</em></h2>
+ <p class="sub">The status list in the app names each service, its state and how it is protected.</p>
+ <div class="priv">
+  <figure><div class="shot"><img src="img/ui-status.jpg" alt="Workspace status list: each account and service with its state and encryption" loading="lazy" width="1175" height="740"></div>
+   <figcaption>Status list from the current build, with sample data.</figcaption></figure>
+  <div class="plist">
+   <div class="guard"><b>Encrypted storage</b><span>Mail, notes, chats and sign-ins are stored AES-256 encrypted.</span></div>
+   <div class="guard"><b>Private VPN</b><span>Carries only Workspace traffic. If the tunnel drops, traffic is blocked, not leaked.</span></div>
+   <div class="guard"><b>Delete on sign-out</b><span>Signing out can remove your data from our server. Your account stays.</span></div>
+   <div class="guard"><b>Sender safety flags</b><span>Senders and links are checked against public spam lists. Nothing is moved or deleted.</span></div>
+   <div class="guard"><b>Signed updates</b><span>The app checks each update before it installs and goes back if one fails.</span></div>
+   <div class="guard"><b>Diagnostics without content</b><span>Usage reports are totals only. No mail text, names or addresses.</span></div>
+  </div>
+ </div>
+ <p class="note">Still a pilot: one cloud server, and no SOC 2 audit yet.</p>
+</div></section>
+
 <section id="plans"><div class="wrap">
  <div class="kicker mono">Plans</div>
  <h2>Start free. <em>Upgrade when you need more.</em></h2>
  <p class="sub">Try Paid free for 30 days. Billed monthly through the Mac App Store when the app launches there.</p>
  <div class="plans two">
-  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Mail, Notes, Calendar, ToDo, Alarms</li><li>AI with your own OpenAI key or a local model</li><li>Encrypted storage</li></ul></div>
-  <div class="plan hot"><span class="tag mono">30-day free trial</span><h3>Paid</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Free</li><li>Workspace AI (coming soon)</li><li>WhatsApp</li><li>Calls and texts</li><li>Sharing</li><li>Files</li><li>Command</li></ul></div>
+  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Mail, Notes, Calendar, ToDo, Alarms, Browser</li><li>AI with your own OpenAI key or a local model</li><li>Encrypted storage</li></ul></div>
+  <div class="plan hot"><span class="tag mono">30-day free trial</span><h3>Paid</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Free</li><li>Workspace AI, our hosted models</li><li>WhatsApp</li><li>Calls and texts</li><li>Sharing</li><li>Files</li><li>Command</li></ul></div>
  </div>
  <p class="note">Plans and prices may change before launch.</p>
 </div></section>
