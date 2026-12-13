@@ -242,7 +242,7 @@ footer span:last-child{margin-left:auto}
      <ul><li>Talks to Gmail, so the app holds no Google sign-in</li><li>Fetches each mail once, then keeps it encrypted</li><li>Serves signed app updates</li></ul>
      <div class="tags"><span class="mini">Live since Dec 8</span></div></div>
     <div class="box on"><h3>Encrypted storage</h3><p>Your mail, notes, chats and sign-ins, stored encrypted.</p>
-     <div class="tags"><span class="mini">AES-256 encrypted</span></div></div>
+     <div class="tags"><span class="mini">Encrypted</span></div></div>
     <div class="box on"><h3>Workspace AI</h3><p>Our hosted AI models, with guaranteed data governance.</p><div class="tags"><span class="mini">No setup or API key</span></div></div>
    </div>
   </div>
@@ -332,7 +332,7 @@ footer span:last-child{margin-left:auto}
   <figure><div class="shot"><img src="img/ui-status.jpg" alt="Workspace status list: each account and service with its state and encryption" loading="lazy" width="1175" height="740"></div>
    <figcaption>Status list from the current build, with sample data.</figcaption></figure>
   <div class="plist">
-   <div class="guard"><b>Encrypted storage</b><span>Mail, notes, chats and sign-ins are stored AES-256 encrypted.</span></div>
+   <div class="guard"><b>Encrypted storage</b><span>Mail, notes, chats and sign-ins are stored encrypted.</span></div>
    <div class="guard"><b>Private VPN</b><span>Carries only Workspace traffic. If the tunnel drops, traffic is blocked, not leaked.</span></div>
    <div class="guard"><b>Delete on sign-out</b><span>Signing out can remove your data from our server. Your account stays.</span></div>
    <div class="guard"><b>Sender safety flags</b><span>Senders and links are checked against public spam lists. Nothing is moved or deleted.</span></div>
@@ -362,8 +362,7 @@ footer span:last-child{margin-left:auto}
  <div class="cta"><a class="btn" id="dl" href="https://server.workspacemac.com/updates/Workspace.dmg" download>Download for Mac</a></div>
  <p class="note" id="dl-ver"></p>
  <p class="note">Use it in your browser: <a href="https://web.workspacemac.com">Open web app</a>.</p>
- <!-- Steps 2 and 3 are only needed while the app is not notarized by Apple. Remove them once it is. -->
- <ol class="steps">
+  <ol class="steps">
   <li><b>Install.</b> Open Workspace.dmg and drag Workspace into Applications.</li>
   <li><b>Open it once.</b> macOS says it cannot verify the app, because this pilot build is not yet notarized by Apple. Click Done.</li>
   <li><b>Allow it.</b> Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway. On macOS 14 or earlier, right-click the app and choose Open instead.</li>
