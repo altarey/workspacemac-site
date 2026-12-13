@@ -178,7 +178,7 @@ footer span:last-child{margin-left:auto}
  <a class="brand" href="#top">work<span>space</span></a>
  <div class="links">
   <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#trust">Guardrails</a><a href="#privacy">Privacy</a><a href="#plans">Plans</a>
-  <a class="btn sm" href="#download">Download</a>
+  <a class="btn ghost sm" href="https://web.workspacemac.com">Open web app</a><a class="btn sm" href="#download">Download</a>
  </div>
 </div></nav>
 
@@ -219,8 +219,8 @@ footer span:last-child{margin-left:auto}
    <div class="bh mono">Your apps</div>
    <div class="cards">
     <div class="box on"><h3>Mac app</h3><div class="tags"><span>Mail</span><span>Chats</span><span>Notes</span><span>ToDo</span><span>Calendar</span><span>Browser</span></div></div>
-    <div class="box nx"><h3>iPhone app <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
-    <div class="box nx"><h3>Web <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
+    <div class="box on"><h3>Web app</h3><p><a href="https://web.workspacemac.com">Open web app</a></p></div>
+    <div class="box nx"><h3>Phones and tablets <span class="badge mono">Coming soon</span></h3><p>Same workspace.</p></div>
    </div>
   </div>
   <div class="link"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v22M9 8l5-5 5 5M9 20l5 5 5-5"/></svg><span>Secure connection, sign in with Google</span></div>
@@ -336,6 +336,7 @@ footer span:last-child{margin-left:auto}
  <div class="kicker mono">Plans</div>
  <h2>Start free. <em>Upgrade when you need more.</em></h2>
  <p class="sub">Try Paid free for 30 days. Billed monthly through the Mac App Store when the app launches there.</p>
+  <p class="sub">Live now: Mac app and <a href="https://web.workspacemac.com">web app</a>. Phones and tablets: coming soon.</p>
  <div class="plans two">
   <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Mail, Notes, Calendar, ToDo, Alarms, Browser</li><li>AI with your own OpenAI key or a local model</li><li>Encrypted storage</li></ul></div>
   <div class="plan hot"><span class="tag mono">30-day free trial</span><h3>Paid</h3><div class="price">$19.99<small> /mo</small></div><ul><li>Everything in Free</li><li>Workspace AI, our hosted models</li><li>WhatsApp</li><li>Calls and texts</li><li>Sharing</li><li>Files</li><li>Command</li></ul></div>
@@ -347,7 +348,9 @@ footer span:last-child{margin-left:auto}
  <div class="kicker mono">Download</div>
  <h2>Get Workspace <em>for Mac.</em></h2>
  <p class="sub">For Apple silicon Macs (M1 or newer). The app keeps itself up to date.</p>
- <div class="cta"><a class="btn" href="https://server.workspacemac.com/updates/Workspace.dmg" download>Download for Mac</a></div>
+ <div class="cta"><a class="btn" id="dl" href="https://server.workspacemac.com/updates/Workspace.dmg" download>Download for Mac</a></div>
+ <p class="note" id="dl-ver"></p>
+ <p class="note">Use it in your browser: <a href="https://web.workspacemac.com">Open web app</a>.</p>
  <!-- Steps 2 and 3 are only needed while the app is not notarized by Apple. Remove them once it is. -->
  <ol class="steps">
   <li><b>Install.</b> Open Workspace.dmg and drag Workspace into Applications.</li>
@@ -390,5 +393,15 @@ document.getElementById('waitlist').addEventListener('submit', async function (e
  <span>Screenshots are from the app with sample data.</span>
  <span>Sources: Microsoft &amp; LinkedIn Work Trend Index (May 2024) · HBR app-toggling study (Aug 2022) · Microsoft WorkLab (Jun 2025)</span>
 </div></footer>
+<script>
+// The version and build date come from the Mac app's update feed, so the site never goes stale.
+fetch('https://server.workspacemac.com/updates/feed.json').then(r => r.ok ? r.json() : null).then(feed => {
+  // Only feeds from the release that also uploads the versioned disk image (it sets builtAt).
+  if (!feed || !feed.builtAt || !/^\d+\.\d+\.\d+$/.test(feed.version)) return;
+  document.getElementById('dl').href = 'https://server.workspacemac.com/updates/Workspace-' + feed.version + '.dmg';
+  const built = new Date(feed.builtAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  document.getElementById('dl-ver').textContent = 'Version ' + feed.version + ' · built ' + built;
+}).catch(() => {});
+</script>
 </body>
 </html>
