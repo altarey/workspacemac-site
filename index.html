@@ -158,6 +158,14 @@ h2{margin:10px 0 0;font-size:34px;line-height:1.14;letter-spacing:-.02em;font-we
 .priv figure{margin:0}
 .plist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .plist .guard{padding:14px 16px}
+.cmp{margin-top:30px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+.cmp .r{display:grid;grid-template-columns:150px repeat(3,1fr);border-top:1px solid var(--line)}
+.cmp .r:first-child{border-top:0}
+.cmp .r>div{padding:12px 14px;color:var(--muted)}
+.cmp .r>div:first-child{color:var(--ink);font-weight:600}
+.cmp .h>div{background:var(--panel);font-weight:600;color:var(--ink)}
+.cmp .r>div.us{background:var(--teal-bg);color:var(--ink)}
+.cmp .h>div.us{color:var(--teal)}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:12.5px;color:var(--soft)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
 footer span:last-child{margin-left:auto}
@@ -171,6 +179,8 @@ footer span:last-child{margin-left:auto}
  .stats,.guards,.plans,.grid3.four{grid-template-columns:repeat(2,1fr)}
  .priv,.plist,.aigrid.four{grid-template-columns:1fr}
  .plans.two{grid-template-columns:1fr}
+ .cmp .r{grid-template-columns:1fr}.cmp .r.h{display:none}
+ .cmp .r>div[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
  .ai,.aigrid{grid-template-columns:1fr}
  .cards,.cards.two{grid-template-columns:1fr}
  .flow,.grid3{grid-template-columns:1fr}
@@ -342,6 +352,21 @@ footer span:last-child{margin-left:auto}
   </div>
  </div>
  <p class="note">Still a pilot: one cloud server, and no SOC 2 audit yet.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+ <div class="kicker mono">Compared</div>
+ <h2>Assistants act for you. <em>Workspace works in front of you.</em></h2>
+ <p class="sub">Claude Duet and ChatGPT Dots run in the background. Workspace is where the deal lives: your tools in one place, AI drafts, you send.</p>
+ <div class="cmp">
+  <div class="r h"><div></div><div>Claude Duet</div><div>ChatGPT Dots</div><div class="us">Workspace</div></div>
+  <div class="r"><div>Starts from</div><div data-l="Claude Duet">Apps you connect</div><div data-l="ChatGPT Dots">Its own email address; you forward threads to it</div><div class="us" data-l="Workspace">Your own mail, WhatsApp, texts, calls, notes and calendar in one app</div></div>
+  <div class="r"><div>Sending</div><div data-l="Claude Duet">Scheduled actions don't need a new confirmation each time</div><div data-l="ChatGPT Dots">Can reply to outside recipients without asking, if OpenAI's automated review approves</div><div class="us" data-l="Workspace">Nothing sends without you. Replies are saved as drafts</div></div>
+  <div class="r"><div>Morning briefing</div><div data-l="Claude Duet">Built in</div><div data-l="ChatGPT Dots">Set up as a recurring assignment</div><div class="us" data-l="Workspace">Not yet. Summaries on every mail, analysis when you ask</div></div>
+  <div class="r"><div>Usage limits</div><div data-l="Claude Duet">Background checks count toward weekly allowance</div><div data-l="ChatGPT Dots">Not stated</div><div class="us" data-l="Workspace">Cost shown on every AI call</div></div>
+  <div class="r"><div>Plans</div><div data-l="Claude Duet">Pro, Max, Ultra, Team</div><div data-l="ChatGPT Dots">Plus, Pro, Business</div><div class="us" data-l="Workspace">Free $0, Paid $19.99/mo</div></div>
+ </div>
+ <p class="note">Competitor details are from <a href="https://www.techrepublic.com/article/news-claude-duet-vs-chatgpt-dots/">TechRepublic, Dec 14, 2026</a>, not our testing. Their products change. Workspace is a private pilot, Mac and web only.</p>
 </div></section>
 
 <section id="plans"><div class="wrap">
