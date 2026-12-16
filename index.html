@@ -304,6 +304,20 @@ footer span:last-child{margin-left:auto}
   <div class="plan"><h3>Paid Plus</h3><div class="price">$29.99<small> /mo</small></div><ul><li>Everything in Paid</li><li>1 phone number</li><li>100 SMS a month</li><li>60 call minutes a month</li><li>No free trial</li></ul></div>
   <div class="plan"><h3>Custom</h3><div class="price">Quote</div><ul><li>Everything in Paid Plus</li><li>More users, numbers, SMS and minutes</li><li>Limits set with you</li><li>Priced to your usage</li><li><a href="mailto:altareyllc@gmail.com?subject=Workspace%20Custom%20plan">Contact us</a></li></ul></div>
  </div>
+ <form id="buy" class="cta" style="margin-top:22px" aria-label="Buy a license key">
+  <input type="email" name="email" required placeholder="Your email" aria-label="Your email" style="height:44px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:9px;font:inherit;min-width:220px">
+  <button class="btn" type="submit" data-plan="paid">Buy a Paid key</button>
+  <button class="btn ghost" type="submit" data-plan="paid-plus">Buy a Paid Plus key</button>
+  <p id="buy-status" role="status" style="margin:8px 0 0;width:100%;font-size:14px;color:var(--muted)">Pay by card on Stripe. You get a license key to type in the app or the web app. Paid has a 30-day free first month.</p>
+ </form>
+ <script>
+ (function(){var f=document.getElementById('buy'),s=document.getElementById('buy-status'),plan='paid';
+  f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){plan=b.dataset.plan;});});
+  f.addEventListener('submit',function(e){e.preventDefault();s.textContent='Opening Stripe…';
+   fetch('https://server.workspacemac.com/stripe/buy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:plan,email:f.email.value})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||'Payment is not available right now.');return j.url;});})
+    .then(function(u){location.href=u;}).catch(function(x){s.textContent=x.message;});});})();
+ </script>
  <p class="note">Plans and prices may change before launch.</p>
 </div></section>
 
