@@ -311,12 +311,15 @@ footer span:last-child{margin-left:auto}
   <p id="buy-status" role="status" style="margin:8px 0 0;width:100%;font-size:14px;color:var(--muted)">Pay by card on Stripe. You get a license key to type in the app or the web app. Paid has a 30-day free first month.</p>
  </form>
  <script>
- (function(){var f=document.getElementById('buy'),s=document.getElementById('buy-status'),plan='paid';
+ (function(){var f=document.getElementById('buy'),s=document.getElementById('buy-status'),plan='paid',live=false,hint=s.textContent,soon='Buying opens soon. Email altareyllc@gmail.com for a key.';
+  var bs=f.querySelectorAll('button');function set(on){live=on;bs.forEach(function(b){b.disabled=!on;b.style.opacity=on?'':'.5';});s.textContent=on?hint:soon;}
+  set(false);
+  fetch('https://server.workspacemac.com/stripe/key?session_id=probe').then(function(r){return r.json();}).then(function(j){if(j&&j.error==='Not ready yet.')set(true);}).catch(function(){});
   f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){plan=b.dataset.plan;});});
-  f.addEventListener('submit',function(e){e.preventDefault();s.textContent='Opening Stripe…';
+  f.addEventListener('submit',function(e){e.preventDefault();if(!live)return;s.textContent='Opening Stripe…';
    fetch('https://server.workspacemac.com/stripe/buy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:plan,email:f.email.value})})
     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||'Payment is not available right now.');return j.url;});})
-    .then(function(u){location.href=u;}).catch(function(x){s.textContent=x.message;});});})();
+    .then(function(u){location.href=u;}).catch(function(x){s.textContent=x.message+' Or email altareyllc@gmail.com.';});});})();
  </script>
  <p class="note">Plans and prices may change before launch.</p>
 </div></section>
