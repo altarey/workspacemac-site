@@ -430,14 +430,25 @@ document.getElementById('waitlist').addEventListener('submit', async function (e
  <span>Screenshots are from the app with sample data.</span>
 </div></footer>
 <script>
-// The version and build date come from the Mac app's update feed, so the site never goes stale.
-fetch('https://server.workspacemac.com/updates/feed.json').then(r => r.ok ? r.json() : null).then(feed => {
-  // Only feeds from the release that also uploads the versioned disk image (it sets builtAt).
-  if (!feed || !feed.builtAt || !/^\d+\.\d+\.\d+$/.test(feed.version)) return;
-  document.getElementById('dl').href = 'https://server.workspacemac.com/updates/Workspace-' + feed.version + '.dmg';
-  const built = new Date(feed.builtAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-  document.getElementById('dl-ver').textContent = 'Version ' + feed.version + ' · built ' + built;
-}).catch(() => {});
+// Version and build date for each download come from its own update feed, so the site never goes stale.
+const updates = 'https://server.workspacemac.com/updates/';
+const versions = {};
+function show() {
+  const parts = ['mac', 'win'].filter(k => versions[k]).map(k => (k === 'mac' ? 'Mac ' : 'Windows ') + versions[k]);
+  if (parts.length) document.getElementById('dl-ver').textContent = parts.join(' · ');
+}
+function load(feedName, key, buttonId, installerName) {
+  fetch(updates + feedName).then(r => r.ok ? r.json() : null).then(feed => {
+    // Only feeds from a release that also uploaded the versioned installer (it sets builtAt).
+    if (!feed || !feed.builtAt || !/^\d+\.\d+\.\d+$/.test(feed.version)) return;
+    document.getElementById(buttonId).href = updates + installerName(feed.version);
+    const built = new Date(feed.builtAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    versions[key] = feed.version + ' (built ' + built + ')';
+    show();
+  }).catch(() => {});
+}
+load('feed.json', 'mac', 'dl', v => 'Workspace-' + v + '.dmg');
+load('feed-win.json', 'win', 'dl-win', v => 'Workspace-Setup-' + v + '.exe');
 </script>
 </body>
 </html>
